@@ -1,0 +1,541 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="csrf-token" content="{{ csrf_token() }}" />
+  <link rel="shortcut icon" href="https://blogger.googleusercontent.com/img/a/AVvXsEghsSTkIbRlT7qnAX9632yrQiI0ZKewXV6ktlVfCCKi_AjNqx5LkhXGlRbsn39vaSqj_rI6KexCdhDFOMg5QXqsGS6fqmBR3C70uMUTizygcCPTekH3FqXJeWR1WvKvF5G8YoE3sXnNOuz7qpnVFFV78OwSm3xhwKeguWNNn_tAcGxwvPqfGMTTjxBmXij7">
+  <link rel="stylesheet" href="https://trustpositif.komdigi.go.id/assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://trustpositif.komdigi.go.id/assets/css/bootstrap.css">
+  <link rel="stylesheet" href="https://trustpositif.komdigi.go.id/assets/css/dataTables.bootstrap4.min.css">
+  <link rel="stylesheet" href="https://trustpositif.komdigi.go.id/assets/css/style.css">
+  <link rel="stylesheet" href="https://trustpositif.komdigi.go.id/assets/css/all.css">
+  <script src="https://www.google.com/recaptcha/api.js?render=6LeEuTUqAAAAAA7DTOhIAzGkwdBRS6wGQOB2r1xV"></script>
+
+  <title>TRUST-POSITIF 1.000 URL</title>
+
+  <style type="text/css">
+    /* ===== Tema Zenitsu – Warna dan gaya dasar ===== */
+    body {
+      background: linear-gradient(180deg, #887fff 0%, #3a65f2 70%, #2200e5 100%);
+      background-attachment: fixed;
+      background-size: cover;
+      color: #2e1a00;
+      font-family: 'Poppins', sans-serif;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::before {
+      /* efek petir lembut */
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url('https://4kwallpapers.com/images/walls/thumbs_2t/23027.jpg') repeat; /* gambar awan atau pola petir halus */
+      opacity: 0.1;
+      z-index: -2;
+      animation: cloudMove 120s linear infinite;
+    }
+    @keyframes cloudMove {
+      from { background-position: 0 0; }
+      to { background-position: -5000px 2000px; }
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 50vh;
+      background: url('') center bottom no-repeat;
+      background-size: cover;
+      opacity: 0.5;
+      z-index: -1;
+    }
+
+    .top-small-nav {
+      background: rgba(0, 13, 50, 0.8) !important;
+      color: #a4b0f6;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    .navbar1 {
+      background: rgba(8, 0, 120, 0.9) !important;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+
+    .update-terakhir, .overview, .coco-bg, .btn-secondary {
+      background: linear-gradient(90deg, #4f69ff, #0026ff) !important;
+      border: none;
+      color: #2e1a00;
+      box-shadow: 0 0 10px rgba(255,180,0,0.6);
+    }
+    .btn-info {
+      background: linear-gradient(90deg, #4f4cf2, #0035e5);
+      border: none;
+      color: #2e1a00 !important;
+      box-shadow: 0 0 15px rgba(229,167,0,0.6);
+      transition: all 0.3s ease;
+    }
+    .btn-info:hover {
+      background: linear-gradient(90deg, #0035e5, #574cf2);
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(50, 70, 255, 0.8);
+    }
+
+    .nprinsley-text-rainbowan {
+      background: linear-gradient(90deg, #7f9dff, #3f4cff, #002ae5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: akazaEyes 4s infinite linear;
+    }
+    @keyframes akazaEyes {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    h4, h5, .nprinsley-text-rainbowan {
+      text-shadow: 0 0 8px rgba(60, 138, 255, 0.6);
+    }
+
+    footer {
+      background: rgba(0, 61, 80, 0.8);
+      color: #ccdcff;
+      box-shadow: 0 -2px 15px rgba(0,0,0,0.4);
+    }
+    footer a {
+      color: #9cc4ff;
+      text-decoration: none;
+    }
+    footer a:hover {
+      color: #c0d9ff;
+      text-shadow: 0 0 5px #c1c0ff;
+    }
+
+    /* ===== Efek cahaya / flash ===== */
+    .flash {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(255, 255, 200, 0);
+      pointer-events: none;
+      z-index: 9999;
+    }
+    @keyframes doFlash {
+      0% { background: rgba(255, 255, 200, 0); }
+      10% { background: rgba(255, 255, 200, 0.7); }
+      20% { background: rgba(255, 255, 200, 0); }
+      100% { background: rgba(255, 255, 200, 0); }
+    }
+
+    /* Efek partikel debu ringan */
+    .particles {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      background-image: radial-gradient(white 1px, transparent 1px);
+      background-size: 3px 3px;
+      opacity: 0.06;
+      animation: drift 80s linear infinite;
+      z-index: -1;
+    }
+    @keyframes drift {
+      0% { background-position: 0 0; }
+      100% { background-position: 1500px 800px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Elemen flash overlay -->
+  <div class="flash" id="flashEffect"></div>
+  <!-- Elemen partikel debu -->
+  <div class="particles"></div>
+
+  <div class="container-fluid">
+    <div class="col-sm-12 top-small-nav">
+      <img src="https://i.pinimg.com/736x/77/9d/e7/779de7f6ee8ba43ade0839f688e92269.jpg" alt="trustpositif">
+      CEK LINK NO LIMIT™
+      >>><marquee scrollamount="5">
+      REPORT LINK PAY4D SL COPYRIGHT @2025 BY AKAZA , PAY4D SL TO THE MOON™ --  --  -- CEK LINK YANG DI DALAM AMP ^^ | LOGIKA MEMBERI ARAH > HATI MEMBERI MAKNA. ♾
+      </marquee>
+    </div>
+    <nav class="navbar navbar-expand-lg navbar1">
+      <a class="navbar-brand" href="#" hidden="hidden">Trustpositif</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" 
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon">
+          <img src="https://trustpositif.komdigi.go.id/assets/images/menu.png">  
+          Menu
+        </span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item active">
+            <a id="beranda" class="nav-link" href="ceklinkbyaden.pages.dev/">♾ <span class="sr-only">(current)</span></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="ceklinkbyaden.pages.dev/" target="blank">♾</a>
+          </li>
+          <li class="nav-item">
+            <a id="report" class="nav-link" href="ceklinkbyaden.pages.dev/">♾</a>
+          </li>
+          <li class="nav-item">
+            <a id="tentang" class="nav-link" href="ceklinkbyaden.pages.dev/">♾</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="container body images-index">
+    <div class="col-sm-12 text-center logo d-none d-sm-block">
+      <img class="icon_kominfo img-fluid" src="https://blogger.googleusercontent.com/img/a/AVvXsEjUp5paGN-rA-349oyHq-hud-VWQt6eWZHqLRe2N8yqnJc4QudNwx9xCl5xIqc4wdvglnawDFL2EvKNjuskEf3Sg_X0kKQRpi2FjSTW5Qu_mj9F0FVEqmuoXFh6GlSZOlGSfWTgsar-DMuykcugock9RyKqNKCEzPE8UdtIhkXNb4IE-QvXUkxsjXyDhNjd" alt="trustpositif">
+      <img class="icon_ais img-fluid" src="https://blogger.googleusercontent.com/img/a/AVvXsEiSDX1ZlMPwLIcHskJNATSlGE1GEmFAmpRrnofkSpwgYoXjhAv22Y5pe0Aw9fsh8OTEo5NzP6H9728Rx4ek3k044KrRDDt391fu0iNcMl6kpqKITSQ8wFdYB4v0x-YeUtjaqMwMzCWrE1ibAXjd_rE3NLiPWxD12R8Te5ZARH1M41FVcOFM7SaE-obX380L" alt="trustpositif">
+      <img class="icon_aduan img-fluid" src="https://blogger.googleusercontent.com/img/a/AVvXsEjUp5paGN-rA-349oyHq-hud-VWQt6eWZHqLRe2N8yqnJc4QudNwx9xCl5xIqc4wdvglnawDFL2EvKNjuskEf3Sg_X0kKQRpi2FjSTW5Qu_mj9F0FVEqmuoXFh6GlSZOlGSfWTgsar-DMuykcugock9RyKqNKCEzPE8UdtIhkXNb4IE-QvXUkxsjXyDhNjd" alt="trustpositif">
+    </div>
+    <div class="col-sm-12 text-center logo d-block d-sm-none ">
+      <img class="icon_kominfo img-fluid" src="https://blogger.googleusercontent.com/img/a/AVvXsEjUp5paGN-rA-349oyHq-hud-VWQt6eWZHqLRe2N8yqnJc4QudNwx9xCl5xIqc4wdvglnawDFL2EvKNjuskEf3Sg_X0kKQRpi2FjSTW5Qu_mj9F0FVEqmuoXFh6GlSZOlGSfWTgsar-DMuykcugock9RyKqNKCEzPE8UdtIhkXNb4IE-QvXUkxsjXyDhNjd" alt="trustpositif" style="max-width: 57px;">
+      <img class="icon_ais img-fluid" src="https://blogger.googleusercontent.com/img/a/AVvXsEghsSTkIbRlT7qnAX9632yrQiI0ZKewXV6ktlVfCCKi_AjNqx5LkhXGlRbsn39vaSqj_rI6KexCdhDFOMg5QXqsGS6fqmBR3C70uMUTizygcCPTekH3FqXJeWR1WvKvF5G8YoE3sXnNOuz7qpnVFFV78OwSm3xhwKeguWNNn_tAcGxwvPqfGMTTjxBmXij7" alt="trustpositif" style="max-width: 110px;">
+      <img class="icon_aduan img-fluid" src="https://blogger.googleusercontent.com/img/a/AVvXsEjUp5paGN-rA-349oyHq-hud-VWQt6eWZHqLRe2N8yqnJc4QudNwx9xCl5xIqc4wdvglnawDFL2EvKNjuskEf3Sg_X0kKQRpi2FjSTW5Qu_mj9F0FVEqmuoXFh6GlSZOlGSfWTgsar-DMuykcugock9RyKqNKCEzPE8UdtIhkXNb4IE-QvXUkxsjXyDhNjd" alt="trustpositif" style="max-width: 72px;">
+    </div>
+
+    <div class=""></div>
+    <div class="col-sm-12 keterangan">
+      <p>♾</p>
+      <link rel="stylesheet" type="text/css" href="https://cdn.prinsh.com/NathanPrinsley-textstyle/nprinsh-stext.css"/>
+      <div class="nprinsley-text-rainbowan">CEK LINK NO LIMIT</div>
+    </div>
+    <div class="col-sm-12 home-table">
+      <div class="input-group mb-3 input-group-lg">
+        <input type="text" class="form-control cari" placeholder="CARI DATA PEMBLOKIRAN DI SINI !" id="press-to-modal" readonly="readonly">
+        <div class="input-group-append">
+        </div>
+      </div>
+      <div class="table-responsive">
+        <span style="display: none" id="show_loading">
+          <div class="d-flex justify-content-center" id="spinloading">
+            <div class="spinner-border" role="status">
+              <span class="sr-only">Loading...</span>
+            </div>
+          </div>
+        </span>
+        <table id="daftar-block" class="table table-striped table-bordered">
+          <thead>
+            <tr>
+              <th>DOMAIN/URL</th>
+              <th>STATUS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>♾</td>
+              <td>♾</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p></p>
+    </div>
+    <div class="row">
+      <div class="col-sm-12 container-button">
+        <a class="btn-info" href="ceklinkbyaden.pages.dev/" target="_blank">
+          <button type="button" class="btn btn-info" style="background-color:#000000;border-color: #000000;"> CEK LINK 壱いちの型かた 雷かみなりとフラッシュ CEK LINK</button>
+        </a>
+      </div>
+      <div class="col-sm-12 text-center logo d-sm-block no_koripsi">
+        <img class="icon_ais img-fluid" src="https://trustpositif.komdigi.go.id/assets/images/No-Korupsi-01.png" alt="trustpositif" style="max-width: 184px;">
+      </div>
+    </div>
+  </div>
+
+  <style type="text/css">
+    #input-data {
+      height: 350px;
+      overflow-x: auto;
+    }
+  </style>
+
+     <!-- Modal -->
+    <div class="modal fade" id="myModal-search" data-backdrop="static" data-keyboard="false">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Cek Link Trust Positif No Limit</h4>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                
+                <div class="modal-body">
+                    <div class="col-sm-12">
+                        <div id="caridata">
+                            <form id="domainForm" method="GET" action="https://trustpositif.komdigi.go.id/welcome">
+                                <input type="hidden" name="csrf_token" value="275a43767f6ab59f4fefa3f30a07342e">
+                                <input type="hidden" name="recaptcha_token" id="recaptchaToken">
+                                <div class="form-group">
+                                    
+                                    <textarea class="form-control inputarea" rows="8" id="input-data" name="domains" placeholder="Wajib Masukkan Link Untuk Cek"></textarea>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="submit-search">Cek Link</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+  <script>
+    document.getElementById('domain').addEventListener('submit', function(event) {
+      event.preventDefault(); // Mencegah pengiriman form otomatis
+      grecaptcha.ready(function() {
+        grecaptcha.execute('6LeEuTUqAAAAAA7DTOhIAzGkwdBRS6wGQOB2r1xV', {action: 'submit'}).then(function(token) {
+          document.getElementById('recaptchaToken').value = token;
+          document.getElementById('domain').submit(); // Kirim form setelah mendapatkan token
+        });
+      });
+    });
+  </script>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-copyright text-center py-3">
+        <div class="row">
+          <div class="col-md-5 mt-md-0 mt-3 sistem">
+            <div class="col-sm-12" style="margin-top:5%;">
+              <span class="d-none d-sm-block">
+                <img src="https://images7.alphacoders.com/139/thumb-1920-1398046.jpg"> <br>
+                <a href="#" style="color: #fff;">Website Ini Diawasi Oleh Kementerian Komunikasi Dan Informatika Akaza
+                </a>
+              </span>
+              <span class="d-block d-sm-none">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Roblox_Logo_2025.png"><br>
+                <a href="#" style="color: #fff;">♾</a>
+              </span>
+            </div>
+          </div>
+          <div class="col-md-2 mb-md-0 mb-3 link">
+            <div class="nprinsley-text-rainbowan">LIMIT 1.000 URL</div>
+            <ul class="list-unstyled">
+              <li><a href="ceklinkbyaden.pages.dev/">♾<span class="sr-only">(current)</span></a></li>
+              <li><a href="ceklinkbyaden.pages.dev/" target="blank">♾</a></li>
+              <li><a href="ceklinkbyaden.pages.dev/">♾</a></li>
+              <li><a href="ceklinkbyaden.pages.dev/">♾</a></li>
+              <li><a href="ceklinkbyaden.pages.dev/">♾</a></li>
+            </ul>
+          </div>
+          <div class="col-md-4 mb-md-0 mb-3 kontak">
+            <div class="nprinsley-text-rainbowan">LIMIT 1.000 URL</div>
+            <ul class="list-unstyled">
+              <li>♾</li>
+              <li><a href="ceklinkbyaden.pages.dev/">♾</a></li>
+              <li><a href="ceklinkbyaden.pages.dev/">♾</a></li>
+              <li>♾</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+    <!-- Scripts -->
+    <script src="https://trustpositif.komdigi.go.id/assets/js/jquery.min.js"></script>   
+    <script src="https://trustpositif.komdigi.go.id/assets/js/bootstrap.min.js"></script>
+    <script src="https://trustpositif.komdigi.go.id/assets/js/jquery.dataTables.min.js"></script>
+    <script src="https://trustpositif.komdigi.go.id/assets/js/dataTables.bootstrap4.min.js"></script>
+    
+    <script>
+        $(document).ready(function() {
+            // Inisialisasi variabel
+            var base_url = window.location.origin;
+            
+            // Event untuk membuka modal
+            $('#press-to-modal').on('click', function() {
+                $('#input-data').val('').focus();
+                $('#myModal-search').modal('show');
+                updateDomainCount();
+            });
+            
+            // Event untuk menghitung domain
+            $('#input-data').on('input', function() {
+                updateDomainCount();
+                validateInput();
+            });
+            
+            // Event untuk tombol pencarian - MENGIRIM KE TRUSTPOSITIF (TANPA TAB BARU)
+            $('#submit-search').on('click', function() {
+                submitToTrustPositif();
+            });
+            
+            // Event untuk tekan Enter di textarea
+            $('#input-data').on('keydown', function(e) {
+                if (e.ctrlKey && e.keyCode === 13) {
+                    submitToTrustPositif();
+                }
+            });
+            
+            // Fungsi untuk menghitung domain
+            function updateDomainCount() {
+                var text = $('#input-data').val().trim();
+                var domains = text.split('\n').filter(function(domain) {
+                    return domain.trim().length > 0;
+                });
+                var count = domains.length;
+                $('#domain-count').text('Jumlah domain: ' + count + '/1000');
+                
+                if (count > 1000) {
+                    $('#domain-count').addClass('text-danger');
+                    $('#submit-search').prop('disabled', true);
+                } else {
+                    $('#domain-count').removeClass('text-danger');
+                    $('#submit-search').prop('disabled', count === 0);
+                }
+            }
+            
+            // Fungsi untuk validasi input
+            function validateInput() {
+                var text = $('#input-data').val().trim();
+                if (text.length === 0) {
+                    $('#input-data').removeClass('input-valid input-invalid');
+                    return;
+                }
+                
+                var domains = text.split('\n').filter(function(domain) {
+                    return domain.trim().length > 0;
+                });
+                
+                var isValid = domains.every(function(domain) {
+                    // Validasi domain sederhana
+                    return /^[a-zA-Z0-9][a-zA-Z0-9-]{1,61}[a-zA-Z0-9]\.[a-zA-Z]{2,}$/.test(domain) || 
+                           /^https?:\/\/.+\..+/.test(domain);
+                });
+                
+                if (isValid) {
+                    $('#input-data').removeClass('input-invalid').addClass('input-valid');
+                } else {
+                    $('#input-data').removeClass('input-valid').addClass('input-invalid');
+                }
+            }
+            
+            // FUNGSI UTAMA: Mengirim data ke Trust-Positif (TANPA TAB BARU)
+            function submitToTrustPositif() {
+                var domainsText = $('#input-data').val().trim();
+                if (!domainsText) {
+                    alert('Masukkan minimal satu domain untuk diperiksa');
+                    return;
+                }
+                
+                var domains = domainsText.split('\n').filter(function(domain) {
+                    return domain.trim().length > 0;
+                });
+                
+                if (domains.length > 1000) {
+                    alert('Maksimal 1000 domain yang dapat diperiksa sekaligus');
+                    return;
+                }
+                
+                // Tampilkan loading
+                $('#loadingOverlay').show();
+                
+                // Sembunyikan modal
+                $('#myModal-search').modal('hide');
+                
+                // Update input utama dengan domain yang dicari
+                $('#press-to-modal').val(domains.length + ' domain akan diperiksa');
+                
+                // Handle reCAPTCHA jika diperlukan
+                grecaptcha.ready(function() {
+                    grecaptcha.execute('6LeEuTUqAAAAAA7DTOhIAzGkwdBRS6wGQOB2r1xV', {action: 'submit'}).then(function(token) {
+                        // Set token reCAPTCHA
+                        $('#recaptchaToken').val(token);
+                        
+                        // Submit form setelah delay singkat untuk memastikan token ter-set
+                        setTimeout(function() {
+                            // Submit form tanpa membuka tab baru
+                            $('#domainForm').attr('target', '_self');
+                            $('#domainForm').submit();
+                            
+                            // Sembunyikan loading setelah 3 detik (fallback)
+                            setTimeout(function() {
+                                $('#loadingOverlay').hide();
+                            }, 3000);
+                            
+                        }, 500);
+                    });
+                });
+            }
+            
+            // Event untuk navbar
+            $("#beranda").css('text-decoration', "underline");
+            
+            // Event untuk mencegah developer tools
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'F12' || 
+                    (event.ctrlKey && event.shiftKey && (event.key === 'I' || event.key === 'J' || event.key === 'C')) ||
+                    (event.ctrlKey && event.key === 'u')) {
+                    event.preventDefault();
+                }
+            });
+            
+            document.addEventListener('contextmenu', function (event) {
+                event.preventDefault();
+            });
+
+            // Inisialisasi count domain saat modal dibuka
+            $('#myModal-search').on('shown.bs.modal', function() {
+                updateDomainCount();
+            });
+        });
+    </script>
+
+  <script>
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'F12') {
+        event.preventDefault();
+        showMessage();
+      }
+      if (event.ctrlKey && event.shiftKey && 
+          (event.key === 'I' || event.key === 'J' || event.key === 'C')) {
+        event.preventDefault();
+        showMessage();
+      }
+      if (event.ctrlKey && event.key === 'u') {
+        event.preventDefault();
+        showMessage();
+      }
+    });
+    document.addEventListener('contextmenu', function (event) {
+      event.preventDefault();
+      showMessage();
+    });
+    document.oncontextmenu = function () {
+      return false;
+    }
+
+    /* ===== Script pemicu flash secara acak ===== */
+    function doRandomFlash() {
+      const flashEl = document.getElementById('flashEffect');
+      // jalankan efek flash
+      flashEl.style.animation = 'doFlash 1s ease';
+      // setelah selesai, reset animasi agar bisa dipicu ulang
+      setTimeout(() => {
+        flashEl.style.animation = '';
+      }, 1000);
+    }
+    // panggil flash acak tiap beberapa detik
+    setInterval(() => {
+      const rand = Math.random();
+      // probabilitas sekitar 1 dari 8 untuk flash kecil
+      if (rand < 0.125) {
+        doRandomFlash();
+      }
+    }, 3000);
+  </script>
+
+</body>
+</html>
